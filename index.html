@@ -290,11 +290,11 @@ footer{
     </div>
   </div>
   <div class="header-nav">
-    <div class="nav-tab active">📊 Plan Emergencia</div>
-    <div class="nav-tab">🏗️ Programas</div>
-    <div class="nav-tab">💰 Subsidios 2025</div>
-    <div class="nav-tab">🏙️ Condominios</div>
-    <div class="nav-tab">📋 Análisis</div>
+    <div class="nav-tab active" onclick="showTab(0)">📊 Plan Emergencia</div>
+    <div class="nav-tab" onclick="showTab(1)">🏗️ Programas</div>
+    <div class="nav-tab" onclick="showTab(2)">💰 Subsidios 2025</div>
+    <div class="nav-tab" onclick="showTab(3)">🏙️ Condominios</div>
+    <div class="nav-tab" onclick="showTab(4)">📋 Análisis</div>
   </div>
 </header>
 
@@ -346,7 +346,7 @@ footer{
   </div>
 
   <!-- ══ FILA 1: PEH ══ -->
-  <div class="section">
+  <div class="section tab-section" id="tab-0" data-tab="0">
     <div class="section-label">Plan de Emergencia Habitacional · Mar 2022 – Dic 2025</div>
     <div class="g32">
 
@@ -453,7 +453,7 @@ footer{
   </div>
 
   <!-- ══ FILA 2: MEJORAMIENTO + CDC ══ -->
-  <div class="section">
+  <div class="section tab-section" id="tab-1" data-tab="1" style="display:none">
     <div class="section-label">Mejoramiento de Viviendas y Barrios · 2025</div>
     <div class="g3">
 
@@ -538,7 +538,7 @@ footer{
   </div>
 
   <!-- ══ FILA 3: SUBSIDIOS 2025 ══ -->
-  <div class="section">
+  <div class="section tab-section" id="tab-2" data-tab="2" style="display:none">
     <div class="section-label">Asignación de Subsidios Cuantitativos · Cierre 2025</div>
     <div class="g2">
 
@@ -629,7 +629,7 @@ footer{
   </div>
 
   <!-- ══ FILA 4: CONDOMINIOS + DS19 LOCALIZACIÓN ══ -->
-  <div class="section">
+  <div class="section tab-section" id="tab-3" data-tab="3" style="display:none">
     <div class="section-label">Condominios Sociales · DS 27 / DS 255 · Subsidios de Localización DS19</div>
     <div class="g3">
 
@@ -707,7 +707,7 @@ footer{
   </div>
 
   <!-- ══ FILA 5: PROPUESTA 2026 + ANÁLISIS ══ -->
-  <div class="section">
+  <div class="section tab-section" id="tab-4" data-tab="4" style="display:none">
     <div class="section-label">Propuesta Habitacional 2026 · Scorecard · Análisis Crítico</div>
     <div class="g2">
 
@@ -831,8 +831,8 @@ footer{
     </div>
   </div>
 
-  <!-- ══ ALERT RESUMEN ══ -->
-  <div class="g3">
+  <!-- Las alertas van dentro del tab-4 (Análisis), se cierra ese div aquí -->
+  <div class="g3" style="margin-top:1.2rem;">
     <div class="alert alert-teal">
       <strong>✅ Plan de Emergencia: Logro sólido</strong>
       148% de cumplimiento real. DS19 llegó a 129%, DS49 a 101%. No se explica solo por ajuste de metas. 2025 fue el 3er mejor año en 8 años.
@@ -846,6 +846,9 @@ footer{
       582 viviendas en incertidumbre sin plazo de resolución. Conflicto interministerial MINVU–MMA–SEA que escapa al control de la SEREMI.
     </div>
   </div>
+  </div><!-- /tab-4 -->
+
+  <!-- KPIs siempre visibles (fuera de tabs) ya están arriba -->
 
 </main>
 
@@ -853,6 +856,34 @@ footer{
   <span>SEREMI MINVU Región del Maule · Secretario: Pablo Campos Banus · Jefatura: María José Díaz H.</span>
   <span>Fuente primaria: vlorcap1.github.io/Minvu · Informe Traspaso Feb 2026 · MINVU.GOB.CL · Datos Mar 2022–Dic 2025</span>
 </footer>
+
+<script>
+function showTab(index) {
+  // Actualizar pestañas activas
+  const tabs = document.querySelectorAll('.nav-tab');
+  tabs.forEach((t, i) => {
+    t.classList.toggle('active', i === index);
+  });
+
+  // Mostrar/ocultar secciones
+  const sections = document.querySelectorAll('.tab-section');
+  sections.forEach(s => {
+    const tabIndex = parseInt(s.getAttribute('data-tab'));
+    s.style.display = tabIndex === index ? 'block' : 'none';
+  });
+
+  // Re-disparar animaciones de barras de progreso
+  const fills = document.querySelectorAll('#tab-' + index + ' .prog-fill, #tab-' + index + ' .ring-arc, #tab-' + index + ' .score-fill');
+  fills.forEach(el => {
+    el.style.animation = 'none';
+    void el.offsetWidth; // force reflow
+    el.style.animation = '';
+  });
+}
+
+// Inicializar: asegurarse que solo tab-0 es visible
+document.addEventListener('DOMContentLoaded', () => showTab(0));
+</script>
 
 </body>
 </html>
